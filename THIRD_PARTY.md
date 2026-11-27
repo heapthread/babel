@@ -67,7 +67,7 @@ SPDX-License-Identifier: Unicode-3.0
 
 ## Fonts (`fonts/`)
 
-Noto fonts by the Noto Project Authors, SIL Open Font License 1.1, unmodified WOFF2 files from the
+Noto fonts by the Noto Project Authors and Fraunces by the Fraunces Project Authors (interface headings), SIL Open Font License 1.1, unmodified WOFF2 files from the
 @fontsource npm packages. The licence text of every package is in `fonts/licenses/`; copyright lines and
 versions are in `fonts/NOTICE.md`. The OFL allows bundling and redistribution with this game; the fonts
 may not be sold on their own.

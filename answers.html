@@ -4,27 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Babel: used answers</title>
-  <link rel="icon" href="data:,">
+  <meta name="description" content="Every answer already claimed in Babel. A text too close to one of these does not win.">
+  <link rel="canonical" href="https://babelgame.vercel.app/answers.html">
+  <meta name="theme-color" content="#f3ecdd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Babel: used answers">
+  <meta property="og:image" content="https://babelgame.vercel.app/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#content" data-i18n="skipContent">Skip to content</a>
   <main>
-    <div class="titlebar">
-      <h1 data-i18n="answersTitle">Used answers</h1>
+    <header class="page-head">
+      <a class="home" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g class="mark-steps"><rect x="4" y="23" width="24" height="5" rx="1"/><rect x="7" y="17" width="18" height="5" rx="1"/><rect x="10" y="11" width="12" height="5" rx="1"/></g><rect class="mark-top" x="13" y="5" width="6" height="5" rx="1"/></svg><span>Babel</span></a>
       <div id="lang" class="langswitch" aria-label="Language"></div>
-    </div>
+    </header>
+    <h1 id="content" tabindex="-1" class="page-title" data-i18n="answersTitle">Used answers</h1>
     <p><a href="index.html" data-i18n="back">Back to the game</a></p>
     <p id="spoiler"></p>
-    <label for="check" data-i18n="checkLabel">Check your text against today’s answers</label>
-    <textarea id="check" rows="3" spellcheck="false"></textarea>
-    <button id="run" type="button" data-i18n="check">Check</button>
-    <p id="status" role="status"></p>
+    <div class="check-area">
+      <label for="check" data-i18n="checkLabel">Check your text against today’s answers</label>
+      <textarea id="check" rows="3" spellcheck="false"></textarea>
+      <button id="run" type="button" class="btn btn-primary" data-i18n="check">Check</button>
+      <p id="status" role="status"></p>
+    </div>
     <p id="count" role="status" data-i18n="loading">Loading…</p>
     <ol id="answers"></ol>
-    <button id="more" type="button" data-i18n="more" hidden>Show older answers</button>
+    <button id="more" type="button" class="btn" data-i18n="more" hidden>Show older answers</button>
     <footer class="foot">
-      <a href="privacy.html" data-i18n="footPrivacy">Privacy</a> ·
+      <a href="index.html" data-i18n="back">Back to the game</a>
+      <a href="privacy.html" data-i18n="footPrivacy">Privacy</a>
       <a href="imprint.html" data-i18n="footImprint">Legal notice</a>
     </footer>
   </main>

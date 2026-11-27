@@ -4,17 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Babel: privacy</title>
-  <link rel="icon" href="data:,">
+  <meta name="description" content="What the Babel puzzle stores in your browser and on its server, and your rights.">
+  <link rel="canonical" href="https://babelgame.vercel.app/privacy.html">
+  <meta name="theme-color" content="#f3ecdd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Babel: privacy">
+  <meta property="og:image" content="https://babelgame.vercel.app/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#content" data-i18n="skipContent">Skip to content</a>
   <main class="legal">
-    <div class="titlebar">
-      <p><a href="index.html" data-i18n="back">Back to the game</a></p>
+    <header class="page-head">
+      <a class="home" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g class="mark-steps"><rect x="4" y="23" width="24" height="5" rx="1"/><rect x="7" y="17" width="18" height="5" rx="1"/><rect x="10" y="11" width="12" height="5" rx="1"/></g><rect class="mark-top" x="13" y="5" width="6" height="5" rx="1"/></svg><span>Babel</span></a>
       <div id="lang" class="langswitch" aria-label="Language"></div>
-    </div>
+    </header>
     <!-- OWNER: filled in 2026-11-27 from the code and your details. Have it read before publishing; it is not legal advice. -->
+    <div id="content">
     <article data-lang="en">
       <h1>Privacy</h1>
       <h2>Who is responsible</h2>
@@ -67,6 +76,12 @@
         Du kannst Auskunft, Berichtigung, Löschung, Einschränkung verlangen, der Verarbeitung widersprechen und dich bei einer
         Datenschutzaufsichtsbehörde beschweren (für uns: Bayerisches Landesamt für Datenschutzaufsicht, Promenade 18, 91522 Ansbach). Kontakt: <a href="mailto:tuftle@proton.me">tuftle@proton.me</a>.</p>
     </article>
+    </div>
+    <footer class="foot">
+      <a href="index.html" data-i18n="back">Back to the game</a>
+      <a href="privacy.html" data-i18n="footPrivacy">Privacy</a>
+      <a href="imprint.html" data-i18n="footImprint">Legal notice</a>
+    </footer>
   </main>
   <script type="module" src="src/legal.js"></script>
 </body>

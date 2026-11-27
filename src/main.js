@@ -238,18 +238,25 @@ function ruleItem({ rule, n, ok }, marked, { compact, isNew }) {
     return li;
   }
 
+  // The big number is for the eye; the "Rule n" text stays for screen readers.
+  const num = Object.assign(document.createElement('span'), { className: 'num', textContent: String(n) });
+  num.setAttribute('aria-hidden', 'true');
+  li.append(num);
+  const entry = document.createElement('div');
+  entry.className = 'entry';
   const meta = document.createElement('div');
   meta.className = 'meta';
-  meta.append(status, t('ruleN', { n }));
+  meta.append(status, Object.assign(document.createElement('span'), { className: 'rule-n', textContent: t('ruleN', { n }) }));
   if (rule.breaker) meta.append(Object.assign(document.createElement('span'), { className: 'tag', textContent: t('breakerShort') }));
   const body = document.createElement('p');
   body.append(text);
-  li.append(meta, body);
+  entry.append(meta, body);
   const actions = document.createElement('div');
   actions.className = 'actions';
   if (keys) actions.append(keys);
-  if (!ok && marked) actions.append(marked === 1 ? t('marked1') : t('markedN', { n: marked }));
-  if (actions.childNodes.length) li.append(actions);
+  if (!ok && marked) actions.append(Object.assign(document.createElement('span'), { className: 'marked', textContent: marked === 1 ? t('marked1') : t('markedN', { n: marked }) }));
+  if (actions.childNodes.length) entry.append(actions);
+  li.append(entry);
   return li;
 }
 
@@ -321,6 +328,12 @@ function render() {
 
   const current = rules[state.revealed - 1];
   $('#where').textContent = t('where', { n: state.revealed, total: rules.length, act: t('act', { n: current.act, name: actName(current.act) }), len: length(text) });
+  // The scoreboard repeats #where for the eye; screen readers read #where.
+  $('#sc-rule').textContent = String(state.revealed);
+  $('#sc-total').textContent = String(rules.length);
+  $('#sc-actno').textContent = t('actNo', { n: current.act });
+  $('#sc-act').textContent = actName(current.act);
+  $('#sc-len').textContent = String(length(text));
   const passedCount = state.results.filter((r) => r.ok).length;
   const bar = $('#progress');
   bar.max = rules.length;
@@ -613,8 +626,17 @@ function drawStats() {
     ['statShortest', stats.shortest], ['statLongest', stats.longest],
     ['statBestRule', stats.bestRule], ['statDays', stats.playDays.length],
   ] : [['statBestRule', stats.bestRule], ['statDays', stats.playDays.length]];
-  const nodes = rows.flatMap(([k, v]) => [Object.assign(document.createElement('dt'), { textContent: t(k) }), Object.assign(document.createElement('dd'), { textContent: String(v) })]);
-  if (!stats.wins) nodes.push(Object.assign(document.createElement('dd'), { className: 'none', textContent: t('statsNone') }));
+  // One tile per figure: <div> groups are allowed inside <dl>.
+  const nodes = rows.map(([k, v]) => {
+    const tile = Object.assign(document.createElement('div'), { className: 'stat' });
+    tile.append(Object.assign(document.createElement('dt'), { textContent: t(k) }), Object.assign(document.createElement('dd'), { textContent: String(v) }));
+    return tile;
+  });
+  if (!stats.wins) {
+    const none = Object.assign(document.createElement('div'), { className: 'stat none' });
+    none.append(Object.assign(document.createElement('dt'), { textContent: t('statWins') }), Object.assign(document.createElement('dd'), { textContent: t('statsNone') }));
+    nodes.push(none);
+  }
   $('#stats-list').replaceChildren(...nodes);
 }
 $('#stats-reset').addEventListener('click', () => { S.wipe(); stats = S.empty(); drawStats(); });

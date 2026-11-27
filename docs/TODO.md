@@ -91,3 +91,12 @@
   skipped by a test-only patch, because the chaos act cannot be scripted quickly). Not checked: the Web Share
   button on a phone, Safari canvas, fonts in the card (it uses Georgia or the browser serif).
 - Stats are per browser; clearing site data deletes them. A win is recorded when the server accepts it.
+
+## UI redo, not yet checked
+- Checked in headless Chromium on Linux only (320, 375, 390, 1280 px; light and dark; EN and DE; keyboard tab order).
+  Not checked: Safari, Firefox, iOS, Android, Windows, screen readers, 200% zoom by hand, forced-colours mode.
+- On systems without Georgia (Android, Linux) the body and player text fall back to Noto Sans, as before.
+- The scoreboard repeats #where for the eye and is aria-hidden; screen readers read the visually hidden #where.
+- Not built: accessibility statement page, a separate contact page (contact is in the legal notice).
+  terms.html lives in the unpushed legal-fix commit, so its footer link must be added when that lands.
+- The privacy and legal pages keep one h1 per language (one is hidden at a time).

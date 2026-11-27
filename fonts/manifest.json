@@ -229,5 +229,12 @@
   "covers": "Han (Simplified Chinese forms)",
   "faces": 99,
   "bytes": 2392660
+ },
+ {
+  "pkg": "fraunces",
+  "version": "5.3.0",
+  "covers": "Fraunces: display face for headings and numbers (Latin only)",
+  "faces": 4,
+  "bytes": 70812
  }
 ]

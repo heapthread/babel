@@ -3,89 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Babel</title>
-  <link rel="icon" href="data:,">
+  <title>Babel: one text, many scripts</title>
+  <meta name="description" content="A daily browser puzzle: write one text that obeys a growing list of rules about languages and writing systems.">
+  <link rel="canonical" href="https://babelgame.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Babel">
+  <meta property="og:description" content="Write one text that obeys every rule. New rules appear as you pass the old ones.">
+  <meta property="og:url" content="https://babelgame.vercel.app/">
+  <meta property="og:image" content="https://babelgame.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Babel: a stepped tower and the words one text, many scripts.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f3ecdd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="fonts/fonts.css">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="game">
   <a class="skip" href="#input" data-i18n="skip">Skip to the text box</a>
   <main>
-    <header class="intro">
-      <div class="titlebar">
-        <h1>Babel</h1>
+    <header class="masthead">
+      <div class="mast-row">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g class="mark-steps"><rect x="4" y="23" width="24" height="5" rx="1"/><rect x="7" y="17" width="18" height="5" rx="1"/><rect x="10" y="11" width="12" height="5" rx="1"/></g><rect class="mark-top" x="13" y="5" width="6" height="5" rx="1"/></svg>
+        <h1 class="wordmark">Babel</h1>
         <div id="lang" class="langswitch" aria-label="Language"></div>
       </div>
-      <p><span data-i18n="intro">Write one text that obeys every rule. New rules appear as you pass the old ones.</span>
-        <a href="answers.html" target="_blank" data-i18n="usedAnswers">Used answers</a><span data-i18n="usedAnswersNote">: a reused answer does not win.</span></p>
-      <p class="small" data-i18n="pasteNote">Pasting is blocked, so every text is typed. If a screen reader or other tool cannot type
-        into the box, the character keys insert one character at a time.</p>
-      <p class="small" id="rules-english" data-i18n="rulesEnglish" hidden></p>
-      <p class="row">
-        <span id="day"></span>
-        <button id="today" type="button" data-i18n="today" hidden>Switch to today’s puzzle</button>
-        <button id="reset" type="button" aria-controls="reset-confirm" aria-expanded="false" data-i18n="reset">Start over</button>
-      </p>
+      <p class="tagline" data-i18n="tagline">One text, many scripts. New rules every day.</p>
+      <div class="lede">
+        <p><span data-i18n="intro">Write one text that obeys every rule. New rules appear as you pass the old ones.</span>
+          <a href="answers.html" target="_blank" rel="noopener" data-i18n="usedAnswers">Used answers</a><span data-i18n="usedAnswersNote">: a reused answer does not win.</span></p>
+        <p class="small" data-i18n="pasteNote">Pasting is blocked, so every text is typed. If a screen reader or other tool cannot type
+          into the box, the character keys insert one character at a time.</p>
+        <p class="small" id="rules-english" data-i18n="rulesEnglish" hidden></p>
+      </div>
+      <div class="mast-tools">
+        <span id="day" class="stamp"></span>
+        <button id="today" type="button" class="btn" data-i18n="today" hidden>Switch to today’s puzzle</button>
+        <button id="reset" type="button" class="btn btn-quiet" aria-controls="reset-confirm" aria-expanded="false" data-i18n="reset">Start over</button>
+      </div>
       <div id="reset-confirm" class="confirm" role="group" data-i18n-attr="aria-label:resetGroup" aria-label="Confirm start over" hidden>
         <p data-i18n="resetAsk">Delete your text and start again from rule 1? This cannot be undone.</p>
-        <button id="reset-yes" type="button" data-i18n="resetYes">Yes, start over</button>
-        <button id="reset-no" type="button" data-i18n="resetNo">Keep my text</button>
+        <div class="row">
+          <button id="reset-yes" type="button" class="btn btn-danger" data-i18n="resetYes">Yes, start over</button>
+          <button id="reset-no" type="button" class="btn" data-i18n="resetNo">Keep my text</button>
+        </div>
       </div>
     </header>
 
     <section class="bar" aria-label="Your text" data-i18n-attr="aria-label:yourText">
-      <div class="status-row">
-        <p id="where" class="where"></p>
-        <button id="keys-toggle" type="button" aria-controls="drawer" aria-expanded="false" data-i18n="keysClosed">Keys ▴</button>
+      <div class="console">
+        <p id="where" class="sr-only"></p>
+        <div class="scoreboard" aria-hidden="true">
+          <p class="score"><span class="score-label" data-i18n="scoreRule">Rule</span>
+            <span class="score-num"><b id="sc-rule">1</b><span class="score-of">/<span id="sc-total">79</span></span></span></p>
+          <p class="score score-act"><span class="score-label" id="sc-actno"></span>
+            <span class="score-name" id="sc-act"></span></p>
+          <p class="score"><span class="score-label" data-i18n="scoreLen">Length</span>
+            <span class="score-num"><b id="sc-len">0</b></span></p>
+        </div>
+        <button id="keys-toggle" type="button" class="btn btn-keys" aria-controls="drawer" aria-expanded="false" data-i18n="keysClosed">Keys ▴</button>
       </div>
-      <progress id="progress" max="79" value="0" aria-label="Rules passed" data-i18n-attr="aria-label:progress"></progress>
+      <progress id="progress" class="ruler" max="79" value="0" aria-label="Rules passed" data-i18n-attr="aria-label:progress"></progress>
       <label for="input" class="sr-only" data-i18n="yourText">Your text</label>
       <textarea id="input" dir="ltr" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
       <p id="notice" role="status"></p>
       <p id="chaos-line" class="chaos-line" hidden>
         <span id="chaos-state"></span>
-        <button id="chaos-pause" type="button" aria-pressed="false" data-i18n="pause">Pause chaos</button>
+        <button id="chaos-pause" type="button" class="btn" aria-pressed="false" data-i18n="pause">Pause chaos</button>
       </p>
-      <button id="claim" type="button" data-i18n="claim" hidden>Claim win</button>
-      <p class="small" data-i18n="publicWarn">A claimed text is published on the used-answers page for everyone. Do not write personal data.</p>
+      <button id="claim" type="button" class="btn btn-primary" data-i18n="claim" hidden>Claim win</button>
+      <p class="small public-warn" data-i18n="publicWarn">A claimed text is published on the used-answers page for everyone. Do not write personal data.</p>
       <p id="status" role="status"></p>
       <div id="win-box" class="winbox" hidden>
         <h2 data-i18n="share">Share card</h2>
         <p class="small" data-i18n="shareNoSpoiler">The card shows no part of your text.</p>
         <p id="card-slot"></p>
-        <button id="card-save" type="button" data-i18n="shareSave">Save the card (PNG)</button>
-        <button id="card-share" type="button" data-i18n="shareSend" hidden>Share…</button>
+        <div class="row">
+          <button id="card-save" type="button" class="btn" data-i18n="shareSave">Save the card (PNG)</button>
+          <button id="card-share" type="button" class="btn" data-i18n="shareSend" hidden>Share…</button>
+        </div>
       </div>
     </section>
 
-
     <section id="chaos" class="chaos" aria-label="Chaos act" data-i18n-attr="aria-label:chaosAria" hidden>
       <h2 data-i18n="chaosTitle">Act 8 · Chaos</h2>
-      <div id="fire-box" hidden>
+      <div id="fire-box" class="chaos-part" hidden>
         <p id="fire-info"></p>
-        <button id="fire-select" type="button" data-i18n="fireSelect">Select the burning characters</button>
-        <button id="fire-restore" type="button" data-i18n="fireRestore">Restore burned characters</button>
+        <div class="row">
+          <button id="fire-select" type="button" class="btn" data-i18n="fireSelect">Select the burning characters</button>
+          <button id="fire-restore" type="button" class="btn" data-i18n="fireRestore">Restore burned characters</button>
+        </div>
       </div>
-      <div id="ban-box" hidden>
+      <div id="ban-box" class="chaos-part" hidden>
         <p id="ban-info"></p>
         <progress id="ban-progress" max="60" value="0" aria-label="Seconds left of the ban" data-i18n-attr="aria-label:banLeft"></progress>
       </div>
-      <p id="lock-info" hidden></p>
-      <div id="audio-box" hidden>
+      <p id="lock-info" class="chaos-part" hidden></p>
+      <div id="audio-box" class="chaos-part" hidden>
         <p data-i18n="audioIntro">Listen to the word, then write it in its own script. The Keys button on rule 78 shows its characters.</p>
-        <button id="audio-play" type="button" data-i18n="audioPlay">▶ Play the word</button>
-        <button id="audio-show" type="button" aria-expanded="false">Show the word</button>
+        <div class="row">
+          <button id="audio-play" type="button" class="btn" data-i18n="audioPlay">▶ Play the word</button>
+          <button id="audio-show" type="button" class="btn" aria-expanded="false">Show the word</button>
+        </div>
         <p id="audio-word" class="words" hidden></p>
         <p id="audio-note" class="small"></p>
       </div>
-      <div id="retype-box" hidden>
+      <div id="retype-box" class="chaos-part" hidden>
         <p id="retype-info"></p>
         <p id="retype-words" class="words" hidden></p>
         <div id="retype-ask" hidden>
           <label for="retype-input" data-i18n="retypeLabel">Your Act 1 words, in order, separated by spaces</label>
           <input id="retype-input" type="text" dir="ltr" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">
-          <button id="retype-go" type="button" data-i18n="retypeGo">Check</button>
-          <button id="retype-again" type="button" data-i18n="retypeAgain">Show the words again</button>
+          <div class="row">
+            <button id="retype-go" type="button" class="btn btn-primary" data-i18n="retypeGo">Check</button>
+            <button id="retype-again" type="button" class="btn" data-i18n="retypeAgain">Show the words again</button>
+          </div>
           <p id="retype-msg" role="status"></p>
         </div>
       </div>
@@ -93,23 +128,24 @@
 
     <div id="announce" class="sr-only" role="status" aria-live="polite"></div>
 
-    <section id="broken-section" hidden>
-      <h2><span data-i18n="broken">Broken</span> <span id="broken-count"></span></h2>
+    <section id="broken-section" class="rule-section" hidden>
+      <h2 class="section-head"><span data-i18n="broken">Broken</span> <span id="broken-count" class="count"></span></h2>
       <div id="broken"></div>
     </section>
-    <section id="passed-section" hidden>
-      <h2><span data-i18n="passed">Passed</span> <span id="passed-count"></span></h2>
+    <section id="passed-section" class="rule-section" hidden>
+      <h2 class="section-head"><span data-i18n="passed">Passed</span> <span id="passed-count" class="count"></span></h2>
       <div id="passed"></div>
     </section>
     <section id="stats" class="stats" aria-labelledby="stats-h">
-      <h2 id="stats-h" data-i18n="statsTitle">Your stats</h2>
+      <h2 id="stats-h" class="section-head" data-i18n="statsTitle">Your stats</h2>
       <p class="small" data-i18n="statsNote">Kept only in this browser. Nothing is sent anywhere.</p>
       <dl id="stats-list"></dl>
-      <button id="stats-reset" type="button" data-i18n="statsReset">Delete my stats</button>
+      <button id="stats-reset" type="button" class="btn btn-quiet" data-i18n="statsReset">Delete my stats</button>
     </section>
 
     <footer class="foot">
-      <a href="privacy.html" data-i18n="footPrivacy">Privacy</a> ·
+      <a href="answers.html" data-i18n="usedAnswers">Used answers</a>
+      <a href="privacy.html" data-i18n="footPrivacy">Privacy</a>
       <a href="imprint.html" data-i18n="footImprint">Legal notice</a>
     </footer>
   </main>
