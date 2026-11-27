@@ -49,8 +49,19 @@ second browser: it must be refused.
 - Replies: 429 `rate`, 403 `bot`, 403 `origin`.
 
 ## Moderation
-Players can hide words inside valid answers, and the list is public. Set
-`hidden = true` in the table editor: it disappears but stays taken.
+Players can hide words inside valid answers, and the list is public. Reports arrive by email
+(the "Report" link on answers.html, rules in terms.html; DSA Art. 16).
+
+For every report:
+1. Read it within a few days. Note date, answer id and reason.
+2. If the answer breaks terms.html or the law, or a person asks to erase their data, remove it in the
+   SQL editor. This keeps `picks` (all the reuse check needs, see src/claim.js) and deletes the text:
+
+       update public.answers set hidden = true, text = '' where id = <id>;
+
+   `hidden = true` alone only hides the text; it is still stored, which does not meet an erasure request.
+3. Reply to the reporter with the decision and the reason (DSA Art. 17 asks for this where contact
+   details exist; answers themselves are anonymous). Keep the email as the record.
 
 ## What this does NOT stop
 - Dev tools, userscripts or auto-typers get around the paste block.

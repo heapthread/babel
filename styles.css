@@ -333,6 +333,7 @@ bdi { font-weight: 700; }
 #answers { list-style: none; padding: 0; margin: var(--s3) 0; }
 #answers li { background: var(--card); border: 1px solid var(--line); border-radius: var(--r2); padding: var(--s3) var(--s4); margin-bottom: var(--s2); }
 #answers small { font: 600 .8rem/1.3 var(--font-ui); color: var(--ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+#answers .report { font: 600 .85rem/1.3 var(--font-ui); display: inline-block; padding: .6rem 0; margin-left: var(--s3); }
 #answers p { margin: var(--s1) 0 0; overflow-wrap: anywhere; user-select: none; } /* speed bump only */
 .lost { text-align: center; padding-top: var(--s7); }
 .lost .big { font: 900 clamp(5rem, 22vw, 9rem)/1 var(--font-display); letter-spacing: -.03em; margin: 0; }

@@ -156,7 +156,7 @@ test('every t() key and data-i18n key used in the code exists', () => {
     for (const m of read(f).matchAll(/\bt\(\s*'(\w+)'/g)) used.add(m[1]);
     for (const m of read(f).matchAll(/\bt\([^'`)]*\?\s*'(\w+)'\s*:\s*'(\w+)'/g)) { used.add(m[1]); used.add(m[2]); }
   }
-  for (const f of ['../index.html', '../answers.html', '../privacy.html', '../imprint.html']) {
+  for (const f of ['../index.html', '../answers.html', '../privacy.html', '../imprint.html', '../terms.html']) {
     for (const m of read(f).matchAll(/data-i18n="(\w+)"/g)) used.add(m[1]);
     for (const m of read(f).matchAll(/data-i18n-attr="([^"]+)"/g)) for (const p of m[1].split(',')) used.add(p.split(':')[1]);
   }
@@ -181,7 +181,25 @@ test('privacy page and legal notice exist in both languages, link back, and are 
   for (const f of ['../index.html', '../answers.html']) {
     assert.match(read(f), /privacy\.html/);
     assert.match(read(f), /imprint\.html/);
+    assert.match(read(f), /terms\.html/);
   }
+});
+
+test('public answers: notice at the claim button, report link per answer, rules page, DSA contact', () => {
+  const index = read('../index.html');
+  assert.match(index, /id="claim-note"[^>]*>.*data-i18n="claimPublic"/s);
+  assert.match(read('../src/main.js'), /claimNote\.hidden = button\.hidden/);
+  const ans = read('../src/answers.js');
+  assert.match(ans, /mailto:\$\{CONTACT_EMAIL\}/);
+  assert.match(ans, /a\.textContent = t\('report'\)/);
+  const terms = read('../terms.html');
+  for (const lang of ['en', 'de']) {
+    const part = terms.split(`data-lang="${lang}"`)[1].split('</article>')[0];
+    assert.match(part, /tuftle@proton\.me/);
+    assert.match(part, /Art\. 11 und 12|Art\. 11 and 12/);
+  }
+  assert.match(read('../imprint.html'), /Art\. 11 and 12[^]*Art\. 11 und 12/);
+  for (const f of ['../privacy.html', '../imprint.html']) assert.doesNotMatch(read(f), /<!--/, `${f} has an HTML comment`);
 });
 
 test('vercel.json sets a strict CSP and caches fonts; no inline script or style attributes in pages', () => {
@@ -191,7 +209,7 @@ test('vercel.json sets a strict CSP and caches fonts; no inline script or style 
   assert.match(csp, /script-src 'self'(;|$)/);
   assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval|\*/);
   assert.ok(all.some((x) => x[0] === '/fonts/(.*)' && /immutable/.test(x[2])));
-  for (const f of ['../index.html', '../answers.html', '../privacy.html', '../imprint.html']) {
+  for (const f of ['../index.html', '../answers.html', '../privacy.html', '../imprint.html', '../terms.html']) {
     const html = read(f);
     assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)/, f);
     assert.doesNotMatch(html, /\sstyle=|\sonclick=/, f);

@@ -2,6 +2,7 @@ import { connected, submit, listAnswers, explain, PAGE } from './api.js';
 import { openPuzzles } from './date.js';
 import { MIN_DIFFERENT } from './similarity.js';
 import { t, applyStatic, mountSwitch } from './i18n.js';
+import { CONTACT_EMAIL } from './config.js';
 
 const $ = (id) => document.querySelector(id);
 const status = $('#status');
@@ -31,8 +32,21 @@ function row(r) {
   const text = document.createElement('p');
   text.dir = 'ltr';
   text.textContent = r.text;
-  li.append(meta, text);
+  const report = document.createElement('a');
+  report.className = 'report';
+  report.dataset.id = r.id;
+  report.dataset.day = r.puzzle_date;
+  label(report);
+  li.append(meta, text, report);
   return li;
+}
+
+// A mailto link per answer: the notice reaches the contact in the legal notice (DSA Art. 16).
+function label(a) {
+  const v = { id: a.dataset.id, day: a.dataset.day };
+  a.textContent = t('report');
+  a.setAttribute('aria-label', t('reportLabel', v));
+  a.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t('reportSubject', v))}&body=${encodeURIComponent(t('reportBody', v))}`;
 }
 
 function drawCount() {
@@ -62,6 +76,7 @@ function relabel() {
   applyStatic();
   $('#spoiler').textContent = t('spoiler', { n: MIN_DIFFERENT });
   for (const m of list.querySelectorAll('small')) m.textContent = t('answerMeta', { id: m.dataset.id, day: m.dataset.day });
+  for (const a of list.querySelectorAll('a.report')) label(a);
   if (last) status.textContent = explain(last);
   drawCount();
 }

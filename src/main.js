@@ -19,6 +19,7 @@ const $ = (id) => document.querySelector(id);
 const input = $('#input');
 const notice = $('#notice');
 const button = $('#claim');
+const claimNote = $('#claim-note');
 const status = $('#status');
 let stats = S.load();
 let cardBlob = null;
@@ -351,6 +352,7 @@ function render() {
   const won = state.won && text === claimed;
   document.body.classList.toggle('won', won);
   button.hidden = !state.won || won;
+  claimNote.hidden = button.hidden;
   button.disabled = !connected;
   if (state.won && !connected) status.textContent = t('noDb');
   showWin(won, rules.length, text);
@@ -571,6 +573,10 @@ $('#audio-play').addEventListener('click', () => {
   if (!('speechSynthesis' in window)) { note.textContent = t('audioNoSpeech'); return; }
   const say1 = new SpeechSynthesisUtterance(word.f);
   say1.lang = word.locale;
+  // Prefer an on-device voice: online voices send the word to the browser maker (see privacy.html).
+  const base = word.locale.toLowerCase().split(/[-_]/)[0];
+  const local = speechSynthesis.getVoices().filter((v) => v.localService && v.lang.toLowerCase().split(/[-_]/)[0] === base);
+  if (local.length) say1.voice = local.find((v) => v.lang.toLowerCase() === word.locale.toLowerCase()) ?? local[0];
   speechSynthesis.cancel();
   speechSynthesis.speak(say1);
   // No recorded clip is shipped: the device voice speaks it, and may lack this language.

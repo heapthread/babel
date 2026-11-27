@@ -22,7 +22,6 @@
       <a class="home" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g class="mark-steps"><rect x="4" y="23" width="24" height="5" rx="1"/><rect x="7" y="17" width="18" height="5" rx="1"/><rect x="10" y="11" width="12" height="5" rx="1"/></g><rect class="mark-top" x="13" y="5" width="6" height="5" rx="1"/></svg><span>Babel</span></a>
       <div id="lang" class="langswitch" aria-label="Language"></div>
     </header>
-    <!-- OWNER: filled in 2026-11-27 from the code and your details. Have it read before publishing; it is not legal advice. -->
     <div id="content">
     <article data-lang="en">
       <h1>Privacy</h1>
@@ -35,15 +34,20 @@
       <h2>What the server receives</h2>
       <ul>
         <li><b>Page and font requests.</b> The site is hosted by Vercel Inc., USA, so this data may be processed in the USA. Like any web host, it
-          processes your IP address and browser details in its server logs. Fonts are served from this site, not from a font service.</li>
+          processes your IP address and browser details in its server logs. Vercel is certified under the EU-US Data Privacy Framework.
+          Fonts are served from this site, not from a font service.</li>
         <li><b>Used-answers check.</b> Late in the game the page sends your current text to the Babel server to warn you if
           it is too close to a used answer. These checks are not stored.</li>
         <li><b>Claiming a win.</b> The text you submit, the puzzle day and which word options it uses are stored in the database
           and <b>shown publicly</b> on the “Used answers” page, so that nobody can reuse them. Do not write personal data into your text.
-          Stored answers are kept for as long as the game runs, because a deleted answer could be used again. To have one removed, write to the contact above.</li>
+          Stored answers are kept for as long as the game runs, because a deleted answer could be used again. To have one removed, use “Report” on that
+          page or write to the contact above: the text is then deleted, and only the technical choices that block reuse (which word options it picked) are kept.
+          See the <a href="terms.html">rules for answers</a>.</li>
         <li><b>Abuse protection.</b> To limit spam the server counts requests per connection. It does not store your IP address, only a
           salted one-way hash with a timestamp, deleted after at most two hours. The database provider (Supabase Inc., USA; the database runs in the EU, in Frankfurt)
-          may keep its own technical logs.</li>
+          may keep its own technical logs. Transfers to Supabase in the USA rely on the standard contractual clauses in its data processing addendum.</li>
+        <li><b>Spoken word.</b> One late rule can read a word aloud with your device’s speech voice. The game prefers voices that run on your device;
+          if only an online voice exists (for example in Chrome or Edge), the browser maker (Google or Microsoft) receives that word and your IP address. Only the game word is sent, never your text.</li>
       </ul>
       <h2>Why, and your rights</h2>
       <p>Running the game, keeping answers unique and protecting it from abuse is our legitimate interest (Art. 6(1)(f) GDPR).
@@ -61,15 +65,20 @@
       <h2>Was der Server erhält</h2>
       <ul>
         <li><b>Seiten- und Schriftabrufe.</b> Die Seite wird von Vercel Inc., USA, ausgeliefert; diese Daten können daher in den USA verarbeitet werden. Wie jeder Webhost
-          verarbeitet er deine IP-Adresse und Browserangaben in seinen Server-Logs. Schriften kommen von dieser Seite, nicht von einem Schriftdienst.</li>
+          verarbeitet er deine IP-Adresse und Browserangaben in seinen Server-Logs. Vercel ist nach dem EU-US Data Privacy Framework zertifiziert.
+          Schriften kommen von dieser Seite, nicht von einem Schriftdienst.</li>
         <li><b>Prüfung auf verbrauchte Antworten.</b> Spät im Spiel sendet die Seite deinen aktuellen Text an den Babel-Server, um dich zu warnen,
           wenn er einer verbrauchten Antwort zu ähnlich ist. Diese Prüfungen werden nicht gespeichert.</li>
         <li><b>Sieg einreichen.</b> Der eingereichte Text, der Rätseltag und die gewählten Wortoptionen werden in der Datenbank gespeichert und
           <b>öffentlich angezeigt</b> (Seite „Verbrauchte Antworten“), damit niemand sie wiederverwenden kann. Schreibe keine personenbezogenen Daten in deinen Text.
-          Gespeicherte Antworten bleiben gespeichert, solange das Spiel läuft, weil eine gelöschte Antwort sonst wiederverwendet werden könnte. Zur Löschung schreibe an den Kontakt oben.</li>
+          Gespeicherte Antworten bleiben gespeichert, solange das Spiel läuft, weil eine gelöschte Antwort sonst wiederverwendet werden könnte. Zur Löschung nutze „Melden“ auf
+          dieser Seite oder schreibe an den Kontakt oben: Der Text wird dann gelöscht, nur die technischen Entscheidungen, die eine Wiederverwendung verhindern (welche Wortoptionen gewählt wurden), bleiben.
+          Siehe die <a href="terms.html">Regeln für Antworten</a>.</li>
         <li><b>Missbrauchsschutz.</b> Gegen Spam zählt der Server Anfragen je Verbindung. Er speichert nicht deine IP-Adresse, sondern nur einen
           gesalzenen Einweg-Hash mit Zeitstempel, nach spätestens zwei Stunden gelöscht. Der Datenbankanbieter (Supabase Inc., USA; die Datenbank läuft in der EU, in Frankfurt)
-          kann eigene technische Logs führen.</li>
+          kann eigene technische Logs führen. Übermittlungen an Supabase in den USA stützen sich auf die Standardvertragsklauseln in dessen Auftragsverarbeitungsvertrag.</li>
+        <li><b>Gesprochenes Wort.</b> Eine späte Regel kann ein Wort mit der Sprachausgabe deines Geräts vorlesen. Das Spiel bevorzugt Stimmen, die auf deinem Gerät laufen;
+          gibt es nur eine Online-Stimme (etwa in Chrome oder Edge), erhält der Browserhersteller (Google oder Microsoft) dieses Wort und deine IP-Adresse. Gesendet wird nur das Spielwort, nie dein Text.</li>
       </ul>
       <h2>Zweck und deine Rechte</h2>
       <p>Spielbetrieb, eindeutige Antworten und Missbrauchsschutz sind unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).
@@ -81,6 +90,7 @@
       <a href="index.html" data-i18n="back">Back to the game</a>
       <a href="privacy.html" data-i18n="footPrivacy">Privacy</a>
       <a href="imprint.html" data-i18n="footImprint">Legal notice</a>
+      <a href="terms.html" data-i18n="footTerms">Rules for answers</a>
     </footer>
   </main>
   <script type="module" src="src/legal.js"></script>

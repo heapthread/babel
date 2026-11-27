@@ -74,8 +74,9 @@
         <span id="chaos-state"></span>
         <button id="chaos-pause" type="button" class="btn" aria-pressed="false" data-i18n="pause">Pause chaos</button>
       </p>
-      <button id="claim" type="button" class="btn btn-primary" data-i18n="claim" hidden>Claim win</button>
-      <p class="small public-warn" data-i18n="publicWarn">A claimed text is published on the used-answers page for everyone. Do not write personal data.</p>
+      <button id="claim" type="button" class="btn btn-primary" data-i18n="claim" aria-describedby="claim-note" hidden>Claim win</button>
+      <p id="claim-note" class="small" hidden><span data-i18n="claimPublic">Your text will be shown publicly on the Used answers page and stays stored. Do not include personal data.</span>
+        <a href="terms.html" data-i18n="answerRules">Rules for answers</a></p>
       <p id="status" role="status"></p>
       <div id="win-box" class="winbox" hidden>
         <h2 data-i18n="share">Share card</h2>
@@ -147,6 +148,7 @@
       <a href="answers.html" data-i18n="usedAnswers">Used answers</a>
       <a href="privacy.html" data-i18n="footPrivacy">Privacy</a>
       <a href="imprint.html" data-i18n="footImprint">Legal notice</a>
+      <a href="terms.html" data-i18n="footTerms">Rules for answers</a>
     </footer>
   </main>
 
