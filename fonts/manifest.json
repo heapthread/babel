@@ -1,0 +1,233 @@
+[
+ {
+  "pkg": "noto-sans",
+  "version": "5.3.0",
+  "covers": "Latin, Greek, Cyrillic (+ Devanagari)",
+  "faces": 7,
+  "bytes": 116152
+ },
+ {
+  "pkg": "noto-sans-arabic",
+  "version": "5.3.0",
+  "covers": "Arabic",
+  "faces": 3,
+  "bytes": 61320
+ },
+ {
+  "pkg": "noto-sans-hebrew",
+  "version": "5.3.0",
+  "covers": "Hebrew",
+  "faces": 3,
+  "bytes": 8756
+ },
+ {
+  "pkg": "noto-sans-devanagari",
+  "version": "5.3.0",
+  "covers": "Devanagari",
+  "faces": 1,
+  "bytes": 50416
+ },
+ {
+  "pkg": "noto-sans-runic",
+  "version": "5.3.0",
+  "covers": "Runic",
+  "faces": 1,
+  "bytes": 6588
+ },
+ {
+  "pkg": "noto-sans-thai",
+  "version": "5.3.0",
+  "covers": "Thai",
+  "faces": 1,
+  "bytes": 9112
+ },
+ {
+  "pkg": "noto-sans-georgian",
+  "version": "5.3.0",
+  "covers": "Georgian",
+  "faces": 5,
+  "bytes": 30272
+ },
+ {
+  "pkg": "noto-sans-armenian",
+  "version": "5.3.0",
+  "covers": "Armenian",
+  "faces": 1,
+  "bytes": 8568
+ },
+ {
+  "pkg": "noto-sans-ethiopic",
+  "version": "5.3.0",
+  "covers": "Ethiopic",
+  "faces": 1,
+  "bytes": 75076
+ },
+ {
+  "pkg": "noto-sans-tamil",
+  "version": "5.3.0",
+  "covers": "Tamil",
+  "faces": 1,
+  "bytes": 14552
+ },
+ {
+  "pkg": "noto-sans-bengali",
+  "version": "5.3.0",
+  "covers": "Bengali",
+  "faces": 1,
+  "bytes": 44352
+ },
+ {
+  "pkg": "noto-sans-telugu",
+  "version": "5.3.0",
+  "covers": "Telugu",
+  "faces": 1,
+  "bytes": 35760
+ },
+ {
+  "pkg": "noto-sans-kannada",
+  "version": "5.3.0",
+  "covers": "Kannada",
+  "faces": 1,
+  "bytes": 27736
+ },
+ {
+  "pkg": "noto-sans-malayalam",
+  "version": "5.3.0",
+  "covers": "Malayalam",
+  "faces": 1,
+  "bytes": 24144
+ },
+ {
+  "pkg": "noto-sans-syriac",
+  "version": "5.3.0",
+  "covers": "Syriac",
+  "faces": 1,
+  "bytes": 16932
+ },
+ {
+  "pkg": "noto-sans-gujarati",
+  "version": "5.3.0",
+  "covers": "Gujarati",
+  "faces": 3,
+  "bytes": 49332
+ },
+ {
+  "pkg": "noto-sans-gurmukhi",
+  "version": "5.3.0",
+  "covers": "Gurmukhi",
+  "faces": 1,
+  "bytes": 11400
+ },
+ {
+  "pkg": "noto-sans-sinhala",
+  "version": "5.3.0",
+  "covers": "Sinhala",
+  "faces": 1,
+  "bytes": 35396
+ },
+ {
+  "pkg": "noto-sans-khmer",
+  "version": "5.3.0",
+  "covers": "Khmer",
+  "faces": 1,
+  "bytes": 22936
+ },
+ {
+  "pkg": "noto-sans-lao",
+  "version": "5.3.0",
+  "covers": "Lao",
+  "faces": 1,
+  "bytes": 8752
+ },
+ {
+  "pkg": "noto-sans-myanmar",
+  "version": "5.3.0",
+  "covers": "Myanmar",
+  "faces": 1,
+  "bytes": 47148
+ },
+ {
+  "pkg": "noto-serif-tibetan",
+  "version": "5.3.0",
+  "covers": "Tibetan (serif; no Sans package on npm)",
+  "faces": 1,
+  "bytes": 159572
+ },
+ {
+  "pkg": "noto-sans-tifinagh",
+  "version": "5.3.0",
+  "covers": "Tifinagh",
+  "faces": 1,
+  "bytes": 17856
+ },
+ {
+  "pkg": "noto-sans-cherokee",
+  "version": "5.3.0",
+  "covers": "Cherokee",
+  "faces": 1,
+  "bytes": 23764
+ },
+ {
+  "pkg": "noto-sans-canadian-aboriginal",
+  "version": "5.3.0",
+  "covers": "Canadian Aboriginal syllabics",
+  "faces": 3,
+  "bytes": 34056
+ },
+ {
+  "pkg": "noto-sans-cuneiform",
+  "version": "5.3.0",
+  "covers": "Cuneiform",
+  "faces": 1,
+  "bytes": 467156
+ },
+ {
+  "pkg": "noto-sans-egyptian-hieroglyphs",
+  "version": "5.3.0",
+  "covers": "Egyptian hieroglyphs",
+  "faces": 1,
+  "bytes": 399188
+ },
+ {
+  "pkg": "noto-sans-symbols",
+  "version": "5.3.0",
+  "covers": "Symbols",
+  "faces": 1,
+  "bytes": 57708
+ },
+ {
+  "pkg": "noto-sans-symbols-2",
+  "version": "5.3.0",
+  "covers": "Symbols 2 (Braille, many pictographs)",
+  "faces": 4,
+  "bytes": 404368
+ },
+ {
+  "pkg": "noto-sans-math",
+  "version": "5.3.0",
+  "covers": "Mathematical symbols",
+  "faces": 0,
+  "bytes": 0
+ },
+ {
+  "pkg": "noto-sans-kr",
+  "version": "5.3.1",
+  "covers": "Hangul",
+  "faces": 122,
+  "bytes": 1849500
+ },
+ {
+  "pkg": "noto-sans-jp",
+  "version": "5.3.1",
+  "covers": "Hiragana, Katakana, Han (Japanese forms)",
+  "faces": 122,
+  "bytes": 2918552
+ },
+ {
+  "pkg": "noto-sans-sc",
+  "version": "5.3.1",
+  "covers": "Han (Simplified Chinese forms)",
+  "faces": 99,
+  "bytes": 2392660
+ }
+]

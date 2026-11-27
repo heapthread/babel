@@ -1,0 +1,3 @@
+node_modules/
+# Not published: a working solver for every daily puzzle (kept locally, see docs/SERVICES.md)
+tests/build-answer.js

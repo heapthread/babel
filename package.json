@@ -1,0 +1,19 @@
+{
+  "name": "babel-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "rules": "node tools/gen-rules.js",
+    "dev": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "sync": "node tools/sync.js",
+    "words": "node tools/gen-words.js",
+    "fonts": "node tools/gen-fonts.js"
+  },
+  "devDependencies": {
+    "cldr-core": "49.0.0",
+    "cldr-dates-full": "49.0.0",
+    "cldr-localenames-full": "49.0.0"
+  }
+}

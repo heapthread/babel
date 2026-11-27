@@ -1,0 +1,9 @@
+tests
+tools
+docs
+node_modules
+supabase
+CLAUDE.md
+START_HERE.md
+package.json
+package-lock.json

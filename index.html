@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Babel</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#input" data-i18n="skip">Skip to the text box</a>
+  <main>
+    <header class="intro">
+      <div class="titlebar">
+        <h1>Babel</h1>
+        <div id="lang" class="langswitch" aria-label="Language"></div>
+      </div>
+      <p><span data-i18n="intro">Write one text that obeys every rule. New rules appear as you pass the old ones.</span>
+        <a href="answers.html" target="_blank" data-i18n="usedAnswers">Used answers</a><span data-i18n="usedAnswersNote">: a reused answer does not win.</span></p>
+      <p class="small" data-i18n="pasteNote">Pasting is blocked, so every text is typed. If a screen reader or other tool cannot type
+        into the box, the character keys insert one character at a time.</p>
+      <p class="small" id="rules-english" data-i18n="rulesEnglish" hidden></p>
+      <p class="row">
+        <span id="day"></span>
+        <button id="today" type="button" data-i18n="today" hidden>Switch to today’s puzzle</button>
+        <button id="reset" type="button" aria-controls="reset-confirm" aria-expanded="false" data-i18n="reset">Start over</button>
+      </p>
+      <div id="reset-confirm" class="confirm" role="group" data-i18n-attr="aria-label:resetGroup" aria-label="Confirm start over" hidden>
+        <p data-i18n="resetAsk">Delete your text and start again from rule 1? This cannot be undone.</p>
+        <button id="reset-yes" type="button" data-i18n="resetYes">Yes, start over</button>
+        <button id="reset-no" type="button" data-i18n="resetNo">Keep my text</button>
+      </div>
+    </header>
+
+    <section class="bar" aria-label="Your text" data-i18n-attr="aria-label:yourText">
+      <div class="status-row">
+        <p id="where" class="where"></p>
+        <button id="keys-toggle" type="button" aria-controls="drawer" aria-expanded="false" data-i18n="keysClosed">Keys ▴</button>
+      </div>
+      <progress id="progress" max="79" value="0" aria-label="Rules passed" data-i18n-attr="aria-label:progress"></progress>
+      <label for="input" class="sr-only" data-i18n="yourText">Your text</label>
+      <textarea id="input" dir="ltr" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+      <p id="notice" role="status"></p>
+      <p id="chaos-line" class="chaos-line" hidden>
+        <span id="chaos-state"></span>
+        <button id="chaos-pause" type="button" aria-pressed="false" data-i18n="pause">Pause chaos</button>
+      </p>
+      <button id="claim" type="button" data-i18n="claim" hidden>Claim win</button>
+      <p id="status" role="status"></p>
+      <div id="win-box" class="winbox" hidden>
+        <h2 data-i18n="share">Share card</h2>
+        <p class="small" data-i18n="shareNoSpoiler">The card shows no part of your text.</p>
+        <p id="card-slot"></p>
+        <button id="card-save" type="button" data-i18n="shareSave">Save the card (PNG)</button>
+        <button id="card-share" type="button" data-i18n="shareSend" hidden>Share…</button>
+      </div>
+    </section>
+
+
+    <section id="chaos" class="chaos" aria-label="Chaos act" data-i18n-attr="aria-label:chaosAria" hidden>
+      <h2 data-i18n="chaosTitle">Act 8 · Chaos</h2>
+      <div id="fire-box" hidden>
+        <p id="fire-info"></p>
+        <button id="fire-select" type="button" data-i18n="fireSelect">Select the burning characters</button>
+        <button id="fire-restore" type="button" data-i18n="fireRestore">Restore burned characters</button>
+      </div>
+      <div id="ban-box" hidden>
+        <p id="ban-info"></p>
+        <progress id="ban-progress" max="60" value="0" aria-label="Seconds left of the ban" data-i18n-attr="aria-label:banLeft"></progress>
+      </div>
+      <p id="lock-info" hidden></p>
+      <div id="audio-box" hidden>
+        <p data-i18n="audioIntro">Listen to the word, then write it in its own script. The Keys button on rule 78 shows its characters.</p>
+        <button id="audio-play" type="button" data-i18n="audioPlay">▶ Play the word</button>
+        <button id="audio-show" type="button" aria-expanded="false">Show the word</button>
+        <p id="audio-word" class="words" hidden></p>
+        <p id="audio-note" class="small"></p>
+      </div>
+      <div id="retype-box" hidden>
+        <p id="retype-info"></p>
+        <p id="retype-words" class="words" hidden></p>
+        <div id="retype-ask" hidden>
+          <label for="retype-input" data-i18n="retypeLabel">Your Act 1 words, in order, separated by spaces</label>
+          <input id="retype-input" type="text" dir="ltr" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">
+          <button id="retype-go" type="button" data-i18n="retypeGo">Check</button>
+          <button id="retype-again" type="button" data-i18n="retypeAgain">Show the words again</button>
+          <p id="retype-msg" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <div id="announce" class="sr-only" role="status" aria-live="polite"></div>
+
+    <section id="broken-section" hidden>
+      <h2><span data-i18n="broken">Broken</span> <span id="broken-count"></span></h2>
+      <div id="broken"></div>
+    </section>
+    <section id="passed-section" hidden>
+      <h2><span data-i18n="passed">Passed</span> <span id="passed-count"></span></h2>
+      <div id="passed"></div>
+    </section>
+    <section id="stats" class="stats" aria-labelledby="stats-h">
+      <h2 id="stats-h" data-i18n="statsTitle">Your stats</h2>
+      <p class="small" data-i18n="statsNote">Kept only in this browser. Nothing is sent anywhere.</p>
+      <dl id="stats-list"></dl>
+      <button id="stats-reset" type="button" data-i18n="statsReset">Delete my stats</button>
+    </section>
+
+    <footer class="foot">
+      <a href="privacy.html" data-i18n="footPrivacy">Privacy</a> ·
+      <a href="imprint.html" data-i18n="footImprint">Legal notice</a>
+    </footer>
+  </main>
+
+  <aside id="drawer" aria-label="Character keys" data-i18n-attr="aria-label:drawer" hidden><div id="picker"></div></aside>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+project_id = "babel"
+
+# Publishable keys are not JWTs, so the platform JWT check must be off.
+# The function is public on purpose; it validates every submission itself.
+[functions.claim]
+verify_jwt = false

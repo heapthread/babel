@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Babel: used answers</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <div class="titlebar">
+      <h1 data-i18n="answersTitle">Used answers</h1>
+      <div id="lang" class="langswitch" aria-label="Language"></div>
+    </div>
+    <p><a href="index.html" data-i18n="back">Back to the game</a></p>
+    <p id="spoiler"></p>
+    <label for="check" data-i18n="checkLabel">Check your text against today’s answers</label>
+    <textarea id="check" rows="3" spellcheck="false"></textarea>
+    <button id="run" type="button" data-i18n="check">Check</button>
+    <p id="status" role="status"></p>
+    <p id="count" role="status" data-i18n="loading">Loading…</p>
+    <ol id="answers"></ol>
+    <button id="more" type="button" data-i18n="more" hidden>Show older answers</button>
+    <footer class="foot">
+      <a href="privacy.html" data-i18n="footPrivacy">Privacy</a> ·
+      <a href="imprint.html" data-i18n="footImprint">Legal notice</a>
+    </footer>
+  </main>
+  <script type="module" src="src/answers.js"></script>
+</body>
+</html>
