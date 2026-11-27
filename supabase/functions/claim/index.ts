@@ -41,7 +41,8 @@ const rate = async (key: string, max: number, windowSec: number): Promise<boolea
   (await rest('rpc/rate_hit', { method: 'POST', body: JSON.stringify({ p_key: key, p_max: max, p_window_sec: windowSec }) })) === true;
 
 // The address as the platform saw it; it is only ever hashed (see src/abuse.js).
-const addressOf = (req: Request) => req.headers.get('cf-connecting-ip') ?? req.headers.get('x-forwarded-for')?.split(',')[0].trim() ?? '';
+// x-forwarded-for: the client can prepend entries, so only the LAST one (added by the trusted proxy) counts.
+const addressOf = (req: Request) => req.headers.get('cf-connecting-ip') ?? req.headers.get('x-forwarded-for')?.split(',').pop()?.trim() ?? '';
 
 Deno.serve(async (req) => {
   const origin = req.headers.get('origin');

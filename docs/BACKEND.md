@@ -1,6 +1,6 @@
 # Backend: used answers (Supabase)
 
-Project details: docs/SERVICES.md. Nothing is deployed yet.
+Project details: docs/SERVICES.md. The `claim` function and both migrations were deployed 2026-11-27 with the owner's go-ahead; migration 3 (rate-limit lock) is not applied yet.
 
 ## Why Supabase
 Wins must be checked on a server. Cloud Functions for Firebase needs the Blaze
@@ -27,7 +27,7 @@ Free projects pause after about a week of low activity (checked 2026-11-27).
 - A database lock makes two simultaneous claims safe.
 - `{ "text": "...", "day": "YYYY-MM-DD", "dryRun": true }` only checks for reuse.
 
-## Setup (not run against the real project; only after the owner's go-ahead)
+## Setup (already run 2026-11-27; re-run only with the owner's go-ahead)
     npx supabase login
     npx supabase link --project-ref tqwwivuptrufmqklhvba
     npm run sync
